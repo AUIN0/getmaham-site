@@ -1,0 +1,85 @@
+/* getmaham.app — shared tokens and base styles.
+   Light values come from the approved light boards; dark values from the dark board. */
+:root {
+  color-scheme: light dark;
+  --bg: #F6F4F1;
+  --ink: #23211F;
+  --ink-hover: #000000;
+  --on-ink: #FFFFFF;
+  --ink-soft: #4F4A45;
+  --muted: #6F6A64;
+  --muted-inv: #B8B2AB;
+  --surface: #FFFFFF;
+  --hairline: #F1EEEA;
+  --track: #EFEBE6;
+  --rule: #E9E4DE;
+  --chip-inv: #34312E;
+  --tint-red: #FBE3DD;
+  --tint-blue: #DDE6F4;
+  --tint-purple: #ECE6FA;
+  --tint-gold: #F6EBCB;
+  --blue: #2B5FA8;
+  --purple: #7B5BC9;
+  --frame: #23211F;
+  --btn-shadow: #000000;
+  --shadow-soft: rgba(60,40,20,0.06);
+  --shadow-chip: rgba(60,40,20,0.08);
+  --shadow-card: rgba(60,40,20,0.10);
+  --shadow-logo: rgba(60,40,20,0.12);
+  --shadow-float: rgba(60,40,20,0.14);
+  --shadow-deep: rgba(60,40,20,0.18);
+  --shadow-phone: rgba(60,40,20,0.22);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #23211F;
+    --ink: #F6F4F1;
+    --ink-hover: #FFFFFF;
+    --on-ink: #23211F;
+    --ink-soft: #D0C9C2;
+    --muted: #B8B2AB;
+    --muted-inv: #6F6A64;
+    --surface: #2E2B28;
+    --hairline: #34312E;
+    --track: #34312E;
+    --rule: #3A3633;
+    --chip-inv: #E9E4DE;
+    --tint-red: #3A2018;
+    --tint-blue: #182A44;
+    --tint-purple: #2A2245;
+    --tint-gold: #3A2E12;
+    --blue: #5C9BFF;
+    --purple: #9F82F5;
+    --frame: #0E0D0C;
+    --btn-shadow: #9A948D;
+    --shadow-soft: rgba(0,0,0,0.4);
+    --shadow-chip: rgba(0,0,0,0.4);
+    --shadow-card: rgba(0,0,0,0.4);
+    --shadow-logo: rgba(0,0,0,0.4);
+    --shadow-float: rgba(0,0,0,0.4);
+    --shadow-deep: rgba(0,0,0,0.4);
+    --shadow-phone: rgba(0,0,0,0.4);
+  }
+}
+html, body { margin: 0; }
+body { background: var(--bg); }
+a { color: var(--ink); }
+a:hover { color: var(--ink-hover); }
+button { font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* "A real week" day circles: shrink on narrow phones so 7 fit at 390px */
+.day-dot { width: 44px; height: 44px; border-radius: 50%; }
+@media (max-width: 480px) { .day-dot { width: 34px; height: 34px; } }
+
+/* "Try a day" interactive demo */
+.demo-check {
+  width: 26px; height: 26px; border-radius: 13px; box-sizing: border-box; flex-shrink: 0;
+  border: 2.5px solid #E05A41;
+  display: flex; align-items: center; justify-content: center;
+}
+.demo-item.done .demo-check { border: 0; background: #E05A41; box-shadow: 0 3px 0 #B23A22; }
+.demo-check svg { display: none; }
+.demo-item.done .demo-check svg { display: block; }
+.demo-name { flex: 1; font-size: 17px; font-weight: 600; }
+.demo-item.done .demo-name { text-decoration: line-through; color: #736E68; }
